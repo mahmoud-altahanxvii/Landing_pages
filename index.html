@@ -14,8 +14,21 @@
     >
       سمايل كير سموحة | عيادة أسنان في سموحة، الإسكندرية
     </title>
+    <meta property="og:title" content="سمايل كير سموحة | Smile Care Smouha" />
+    <meta property="og:description" content="تعرّف على خدمات زراعة الأسنان والفينير والتبييض والتقويم في سموحة، الإسكندرية، واحجز موعدك على واتساب." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mahmoud-altahanxvii.github.io/Landing_pages/" />
+    <meta property="og:image" content="https://tryjuice.ai/api/photos/920a1a0e-b208-4b0c-b707-2efd5d8605ac/0.jpg" />
+    <meta property="og:image:alt" content="ابتسامة في ضوء طبيعي" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="سمايل كير سموحة | Smile Care Smouha" />
+    <meta name="twitter:description" content="تعرّف على خدمات زراعة الأسنان والفينير والتبييض والتقويم في سموحة، الإسكندرية، واحجز موعدك على واتساب." />
+    <meta name="twitter:image" content="https://tryjuice.ai/api/photos/920a1a0e-b208-4b0c-b707-2efd5d8605ac/0.jpg" />
+    <meta name="twitter:image:alt" content="ابتسامة في ضوء طبيعي" />
     <link
       rel="icon"
+      type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2342d69a'/%3E%3Cpath d='M12 6C8 6 6 9 6 13c0 5 3 12 6 13 1 .5 2 0 2-2l1-5c.2-1 2-1 2 0l1 5c.2 2 1 2.5 2 2 3-1 6-8 6-13 0-4-2-7-6-7-2 0-3 1-4 1s-2-1-4-1Z' fill='%231e1e1b'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -564,18 +577,9 @@
       }
 
       .trust-label {
-        font-size: 13px;
-        line-height: 18px;
-        font-weight: 500;
-        color: var(--ink-primary);
-      }
-
-      .trust-figure {
-        margin-top: 6px;
-        font-size: 40px;
-        line-height: 44px;
-        font-weight: 500;
-        letter-spacing: -0.8px;
+        font-size: 17px;
+        line-height: 1.5;
+        font-weight: 600;
         color: var(--ink-primary);
       }
 
@@ -996,7 +1000,7 @@
       .reviews-grid {
         margin-top: 56px;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: 1.35fr 1fr;
         gap: 24px;
       }
 
@@ -1005,7 +1009,7 @@
         border: 1px solid var(--line-light);
         border-radius: 16px;
         padding: 32px 30px;
-        min-height: 328px;
+        min-width: 0;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -1023,17 +1027,31 @@
         height: 13px;
       }
 
-      .review-quote-mark {
-        margin-top: 20px;
-        font-size: 28px;
-        line-height: 1;
-        font-weight: 400;
-        color: var(--ink-muted);
-        font-family: Georgia, serif;
+      @media (min-width: 961px) {
+        .review-card:first-child {
+          grid-row: span 2;
+          padding: clamp(36px, 4vw, 60px);
+        }
+        .review-card:first-child .review-title {
+          font-size: clamp(25px, 2.4vw, 34px);
+          line-height: 1.3;
+        }
+        .review-card:first-child .review-text {
+          margin-top: 24px;
+          font-size: clamp(19px, 1.6vw, 23px);
+          line-height: 1.65;
+          max-width: 38ch;
+        }
+      }
+
+      .review-byline {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 12px;
       }
 
       .review-title {
-        margin-top: 10px;
         font-size: 16px;
         line-height: 23px;
         font-weight: 500;
@@ -1388,11 +1406,6 @@
           gap: 32px;
         }
 
-        .trust-figure {
-          font-size: 32px;
-          line-height: 36px;
-        }
-
         .services-tabs {
           grid-template-columns: repeat(2, 1fr);
         }
@@ -1513,7 +1526,6 @@
           .brand-text,
           .hero-title,
           .section-title,
-          .trust-figure,
           .doctor-about-heading,
           .footer-wordmark
         ) {
@@ -1530,7 +1542,6 @@
           .brand-sub,
           .hero-title,
           .section-title,
-          .trust-figure,
           .eyebrow,
           .result-chip,
           .doctor-about-heading,
@@ -1617,6 +1628,43 @@
 
         .footer-mid {
           flex-wrap: wrap;
+        }
+      }
+
+      .lang-toggle-pill { width: 76px; justify-content: center; }
+      .header-actions .btn-outline { width: 110px; }
+      .header-actions .btn-mint { width: 102px; }
+      @media (max-width: 420px) {
+        .header-actions .btn-mint { width: 86px; }
+      }
+      @media (max-width: 360px) {
+        .header-inner { gap: 6px; padding-inline: 12px; }
+        .lang-toggle-pill { width: 64px; padding-inline: 6px; }
+        .header-actions .btn-mint { width: 79px; padding-inline: 6px; }
+        .header-left .brand-logo { gap: 5px; }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .lang-sway-out { --sway-time: 110ms; }
+        .lang-sway-in { --sway-time: 140ms; }
+        .lang-sway-out :is(main, footer) {
+          transition: opacity var(--sway-time) cubic-bezier(0.22, 1, 0.36, 1),
+                      transform var(--sway-time) cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        :is(.lang-sway-out, .lang-sway-stage) :is(main, footer) {
+          opacity: 0.25;
+          transform: translateX(8px);
+        }
+        [dir="ltr"]:is(.lang-sway-out, .lang-sway-stage) :is(main, footer) {
+          transform: translateX(-8px);
+        }
+        .lang-sway-in :is(main, footer) {
+          animation: language-return var(--sway-time) cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        [dir="ltr"].lang-sway-in { --entry-offset: -8px; }
+        @keyframes language-return {
+          from { opacity: 0.25; transform: translateX(var(--entry-offset, 8px)); }
+          to { opacity: 1; transform: translateX(0); }
         }
       }
     </style>
@@ -1861,70 +1909,33 @@
           </div>
 
           <!-- Trust Strip -->
-          <div
-            class="trust-strip"
-            role="group"
-            aria-label="مؤشرات العيادة التوضيحية"
-            data-en-aria-label="Illustrative clinic metrics"
-          >
+          <div class="trust-strip" role="group" aria-label="عن العيادة" data-en-aria-label="Clinic highlights">
             <div class="trust-col is-revealed">
               <span class="trust-hairline" aria-hidden="true"></span>
               <div class="trust-content">
-                <div class="trust-label">
-                  <span data-en="Years Experience · Demo"
-                    >سنوات الخبرة · نموذج</span
-                  >
-                </div>
-                <div class="trust-figure"><bdi dir="ltr">10+</bdi></div>
-                <div class="trust-desc">
-                  <span data-en="Advanced technology &amp; care"
-                    >رعاية وتقنيات حديثة</span
-                  >
-                </div>
+                <div class="trust-label" data-en="4.9★ on Google">4.9★ على جوجل</div>
+                <div class="trust-desc" data-en="300+ reviews · Demo">أكثر من 300 تقييم · مثال توضيحي</div>
               </div>
             </div>
             <div class="trust-col is-revealed">
               <span class="trust-hairline" aria-hidden="true"></span>
               <div class="trust-content">
-                <div class="trust-label">
-                  <span data-en="Happy Patients · Demo">المرضى · نموذج</span>
-                </div>
-                <div class="trust-figure"><bdi dir="ltr">5,000</bdi></div>
-                <div class="trust-desc">
-                  <span data-en="Long-term smile transformations"
-                    >خطط لتحسين الابتسامة</span
-                  >
-                </div>
+                <div class="trust-label" data-en="Dental implants">زراعة الأسنان</div>
+                <div class="trust-desc" data-en="Ask about replacing a missing tooth.">اسأل عن خيارات تعويض سن مفقود.</div>
               </div>
             </div>
             <div class="trust-col is-revealed">
               <span class="trust-hairline" aria-hidden="true"></span>
               <div class="trust-content">
-                <div class="trust-label">
-                  <span data-en="Google Rating · Demo"
-                    >تقييم جوجل · نموذجي</span
-                  >
-                </div>
-                <div class="trust-figure"><bdi dir="ltr">4.9</bdi></div>
-                <div class="trust-desc">
-                  <span data-en="Illustrative ratings">تقييمات توضيحية</span>
-                </div>
+                <div class="trust-label" data-en="Whitening &amp; veneers">التبييض والفينير</div>
+                <div class="trust-desc" data-en="Compare illustrative before and after photos.">قارن بين الصور التوضيحية قبل العلاج وبعده.</div>
               </div>
             </div>
             <div class="trust-col is-revealed">
               <span class="trust-hairline" aria-hidden="true"></span>
               <div class="trust-content">
-                <div class="trust-label">
-                  <span data-en="Appointments · Demo">المواعيد · نموذج</span>
-                </div>
-                <div class="trust-figure">
-                  <span data-en="Same-Day">نفس اليوم</span>
-                </div>
-                <div class="trust-desc">
-                  <span data-en="Easy online scheduling"
-                    >الحجز بسهولة على واتساب</span
-                  >
-                </div>
+                <div class="trust-label" data-en="Visits in Smouha">زيارات في سموحة</div>
+                <div class="trust-desc" data-en="Check availability on WhatsApp.">اعرف المواعيد المتاحة على واتساب.</div>
               </div>
             </div>
           </div>
@@ -2499,56 +2510,51 @@
           <div class="reviews-grid">
             <article class="review-card">
               <div>
-                <div
-                  class="review-stars"
-                  role="img"
-                  aria-label="٥ من ٥ نجوم"
-                  data-en-aria-label="5 out of 5 stars"
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon
-                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                    />
-                  </svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon
-                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                    />
-                  </svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon
-                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                    />
-                  </svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon
-                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                    />
-                  </svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon
-                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                    />
-                  </svg>
-                </div>
-                <div class="review-quote-mark" aria-hidden="true">&ldquo;</div>
                 <h3 class="review-title">
-                  <span data-en="Life-Changing Results"
-                    >تجربة مريحة من البداية</span
-                  >
+                  <span data-en="My first visit">أول زيارة لي</span>
                 </h3>
                 <p class="review-text">
-                  <span
-                    data-en="From the first consultation to the final result, everything was perfect. The team made me feel comfortable and cared for."
-                    >من أول كشف، الفريق خلّاني أحس بالراحة والاهتمام وشرح لي
-                    الخطوات بوضوح.</span
-                  >
+                  <span data-en="I came in with a lot of questions. The dentist listened, showed me what needed attention and explained which steps could wait. By the time I left, I knew what to expect at my next visit.">كان عندي أسئلة كتير في أول زيارة. الدكتور سمعني وورّاني إيه اللي محتاج علاج دلوقتي وإيه اللي ممكن يستنى. خرجت وأنا عارف إيه اللي هيحصل في الزيارة الجاية.</span>
                 </p>
               </div>
               <div class="review-author">
-                <span class="review-author-name"
-                  ><span data-en="Mohamed A.">محمد أ.</span></span
-                >
+                <div class="review-byline">
+                  <span class="review-author-name"
+                    ><span data-en="Mohamed A.">محمد أ.</span></span
+                  >
+                  <div
+                    class="review-stars"
+                    role="img"
+                    aria-label="٥ من ٥ نجوم"
+                    data-en-aria-label="5 out of 5 stars"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                      />
+                    </svg>
+                  </div>
+                </div>
                 <span class="review-author-role"
                   ><span data-en="Sample patient review"
                     >تقييم توضيحي</span
@@ -2559,39 +2565,6 @@
 
             <article class="review-card">
               <div>
-                <div
-                  class="review-stars"
-                  role="img"
-                  aria-label="٥ من ٥ نجوم"
-                  data-en-aria-label="5 out of 5 stars"
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon
-                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                    />
-                  </svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon
-                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                    />
-                  </svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon
-                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                    />
-                  </svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon
-                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                    />
-                  </svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon
-                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                    />
-                  </svg>
-                </div>
-                <div class="review-quote-mark" aria-hidden="true">&ldquo;</div>
                 <h3 class="review-title">
                   <span data-en="Professional &amp; Compassionate"
                     >اهتمام ورعاية</span
@@ -2606,9 +2579,43 @@
                 </p>
               </div>
               <div class="review-author">
-                <span class="review-author-name"
-                  ><span data-en="Sara K.">سارة ك.</span></span
-                >
+                <div class="review-byline">
+                  <span class="review-author-name"
+                    ><span data-en="Sara K.">سارة ك.</span></span
+                  >
+                  <div
+                    class="review-stars"
+                    role="img"
+                    aria-label="٥ من ٥ نجوم"
+                    data-en-aria-label="5 out of 5 stars"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                      />
+                    </svg>
+                  </div>
+                </div>
                 <span class="review-author-role"
                   ><span data-en="Sample patient review"
                     >تقييم توضيحي</span
@@ -2619,39 +2626,6 @@
 
             <article class="review-card">
               <div>
-                <div
-                  class="review-stars"
-                  role="img"
-                  aria-label="٥ من ٥ نجوم"
-                  data-en-aria-label="5 out of 5 stars"
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon
-                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                    />
-                  </svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon
-                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                    />
-                  </svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon
-                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                    />
-                  </svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon
-                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                    />
-                  </svg>
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <polygon
-                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                    />
-                  </svg>
-                </div>
-                <div class="review-quote-mark" aria-hidden="true">&ldquo;</div>
                 <h3 class="review-title">
                   <span data-en="Trust &amp; Precision"
                     >شرح واضح واهتمام بالتفاصيل</span
@@ -2666,9 +2640,43 @@
                 </p>
               </div>
               <div class="review-author">
-                <span class="review-author-name"
-                  ><span data-en="Omar M.">عمر م.</span></span
-                >
+                <div class="review-byline">
+                  <span class="review-author-name"
+                    ><span data-en="Omar M.">عمر م.</span></span
+                  >
+                  <div
+                    class="review-stars"
+                    role="img"
+                    aria-label="٥ من ٥ نجوم"
+                    data-en-aria-label="5 out of 5 stars"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                      />
+                    </svg>
+                  </div>
+                </div>
                 <span class="review-author-role"
                   ><span data-en="Sample patient review"
                     >تقييم توضيحي</span
@@ -3327,11 +3335,38 @@
           if (map.hasAttribute("src")) loadMap();
         }
 
-        updateBookingLinks(root.lang);
+        window.addEventListener("load", () => {
+          document.fonts.load("500 16px Inter").catch(() => {});
+          document.fonts.load('500 36px "Plus Jakarta Sans"').catch(() => {});
+        }, { once: true });
+
+        let isSwitching = false;
+        function switchLanguage() {
+          if (isSwitching) return;
+          const next = root.lang === "ar" ? "en" : "ar";
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            setLanguage(next);
+            return;
+          }
+
+          isSwitching = true;
+          root.classList.add("lang-sway-out");
+          setTimeout(() => {
+            root.classList.replace("lang-sway-out", "lang-sway-stage");
+            setLanguage(next);
+            requestAnimationFrame(() => {
+              root.classList.replace("lang-sway-stage", "lang-sway-in");
+              setTimeout(() => {
+                root.classList.remove("lang-sway-in");
+                isSwitching = false;
+              }, 140);
+            });
+          }, 110);
+        }
+
+        setLanguage(root.lang);
         for (const toggle of [headerLanguage, footerLanguage]) {
-          toggle.addEventListener("click", () =>
-            setLanguage(root.lang === "ar" ? "en" : "ar"),
-          );
+          toggle.addEventListener("click", switchLanguage);
           toggle.hidden = false;
         }
 
