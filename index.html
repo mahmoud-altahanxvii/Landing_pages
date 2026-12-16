@@ -32,19 +32,8 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2342d69a'/%3E%3Cpath d='M12 6C8 6 6 9 6 13c0 5 3 12 6 13 1 .5 2 0 2-2l1-5c.2-1 2-1 2 0l1 5c.2 2 1 2.5 2 2 3-1 6-8 6-13 0-4-2-7-6-7-2 0-3 1-4 1s-2-1-4-1Z' fill='%231e1e1b'/%3E%3C/svg%3E"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&amp;display=swap"
-      media="print"
-      onload="this.media = 'all'"
-    />
-    <noscript
-      ><link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&amp;display=swap"
-    /></noscript>
+    <link rel="preload" href="./fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin />
     <noscript
       ><style>
         .result-half img[data-src],
@@ -92,6 +81,41 @@
       fbq("track", "PageView");
     </script>
     <style>
+      /* Cairo also supplies the numbers and Latin text on the Arabic page. */
+      @font-face {
+        font-family: Cairo;
+        font-weight: 400 900;
+        font-display: swap;
+        src: url("./fonts/cairo-arabic.woff2") format("woff2");
+        unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E,
+          U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC, U+102E0-102FB,
+          U+10E60-10E7E, U+10EC2-10EFF, U+1EE00-1EEFF;
+      }
+
+      @font-face {
+        font-family: Cairo;
+        font-weight: 400 900;
+        font-display: swap;
+        src: url("./fonts/cairo-latin.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+          U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+          U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: Inter;
+        font-weight: 400 800;
+        font-display: swap;
+        src: url("./fonts/inter-latin.woff2") format("woff2");
+      }
+
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        font-weight: 400 700;
+        font-display: swap;
+        src: url("./fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+      }
+
       :root {
         --bg-white: #ffffff;
         --bg-lilac: #f8f6f8;
@@ -2899,17 +2923,21 @@
               }
               ticking = false;
             };
-            window.addEventListener(
-              "scroll",
-              () => {
-                if (!ticking) {
-                  requestAnimationFrame(updateParallax);
-                  ticking = true;
-                }
-              },
-              { passive: true },
-            );
-            updateParallax();
+            const queueParallax = () => {
+              if (ticking) return;
+              ticking = true;
+              requestAnimationFrame(updateParallax);
+            };
+            // Avoid measuring an offscreen portrait on startup or every scroll.
+            const portraitObserver = new IntersectionObserver(([entry]) => {
+              if (entry.isIntersecting) {
+                window.addEventListener("scroll", queueParallax, { passive: true });
+                queueParallax();
+              } else {
+                window.removeEventListener("scroll", queueParallax);
+              }
+            }, { rootMargin: "150px 0px" });
+            portraitObserver.observe(doctorFrame);
           }
         } else {
           document
@@ -3049,28 +3077,20 @@
           if (map.hasAttribute("src")) loadMap();
         }
 
-        let englishFonts;
-        function loadEnglishFonts() {
-          if (englishFonts) return;
-          englishFonts = document.createElement("link");
-          englishFonts.rel = "stylesheet";
-          englishFonts.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Plus+Jakarta+Sans:wght@400..700&display=swap";
-          englishFonts.onload = () => {
+        // Prepare the first switch before the midpoint of the sway.
+        function prepareLanguageSwitch() {
+          if (translations) return;
+          if (document.fonts) {
             document.fonts.load("500 16px Inter").catch(() => {});
             document.fonts.load('500 36px "Plus Jakarta Sans"').catch(() => {});
-          };
-          document.head.append(englishFonts);
+          }
+          translations = collectTranslations();
         }
-
-        window.addEventListener("load", () => {
-          if ("requestIdleCallback" in window) requestIdleCallback(loadEnglishFonts);
-          else setTimeout(loadEnglishFonts, 1500);
-        }, { once: true });
 
         let isSwitching = false;
         function switchLanguage() {
           if (isSwitching) return;
-          loadEnglishFonts();
+          prepareLanguageSwitch();
           const next = root.lang === "ar" ? "en" : "ar";
           if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
             setLanguage(next);
@@ -3093,11 +3113,10 @@
         }
 
         if (root.lang === "ar") updateBookingLinks("ar");
-        else {
-          loadEnglishFonts();
-          setLanguage(root.lang);
-        }
+        else setLanguage(root.lang);
         for (const toggle of [headerLanguage, footerLanguage]) {
+          toggle.addEventListener("pointerenter", prepareLanguageSwitch, { once: true });
+          toggle.addEventListener("focus", prepareLanguageSwitch, { once: true });
           toggle.addEventListener("click", switchLanguage);
           toggle.hidden = false;
         }
